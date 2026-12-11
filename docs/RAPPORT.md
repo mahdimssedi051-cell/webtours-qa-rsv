@@ -45,13 +45,16 @@ Toutes les captures sont dans `docs/captures/` (les PDF/PNG sont régénérables
 | `06_xray_test_repository.png` | Xray, Test Repository : WebTours > RSVA / RSVF / RSVI > FT / ET / BT / PT, 2 tests par dossier |
 | `07_xray_test_plan_RSV-37.png` | Test Plan RSV-37 : 24 tests, 14 PASSED / 10 FAILED |
 | `08_xray_execution_RSV-38.png` | Test Execution RSV-38 : statuts par test et colonne #Défauts |
-| `10_jenkins_job_build1_bloque.png` | Jenkins, job WebTours-RSV : build #1 en attente (disque D: plein) |
+| `10_jenkins_job.png` | Jenkins, job WebTours-RSV : build #2 UNSTABLE, courbe des résultats, artefacts junit.xml / rapport.html |
+| `11_jenkins_resultats_tests.png` | Jenkins, résultats du build #2 : 24 tests, 10 échecs, 14 réussis, par module |
+| `12_jenkins_console_build1.png` | Jenkins, console du build #1 (test RSVA-FT-01 seul) : PASSED, SUCCESS |
 
-## 4. État de l'intégration Jenkins
+## 4. Exécution Jenkins
 
-- Job `WebTours-RSV` créé, qui lit le `Jenkinsfile` du dépôt GitHub (branche master).
-- **Le build #1 n'a pas pu s'exécuter** : le disque D: n'a que 34 Mo libres et Jenkins met son nœud hors ligne sous 1 Go. Après libération d'espace, relancer le build.
-- L'envoi automatique des résultats vers Xray (`scripts/envoyer_resultats_xray.py`) est prêt mais **non validé** : l'API Xray répond 403 avec la clé actuelle. Il faut une nouvelle clé (Xray > Paramètres > Clés API, utilisateur Mahdi MSEDDI), à mettre dans `.env.local` ou dans les variables `XRAY_CLIENT_ID` / `XRAY_CLIENT_SECRET` de Jenkins. Les résultats de RSV-38 ont donc été saisis via l'interface Xray.
+- Job `WebTours-RSV` : lit le `Jenkinsfile` du dépôt GitHub (branche master).
+- **Build #1** (paramètre `FILTRE_TEST=rsva_ft_01`, test automatisé choisi) : 1 test, **SUCCESS**.
+- **Build #2** (`FILTRE_TEST` vide, les 24 tests) : **UNSTABLE**, 14 réussis / 10 échoués (les 9 bugs). Rapports `junit.xml` et `rapport.html` archivés.
+- L'envoi automatique des résultats vers Xray (`scripts/envoyer_resultats_xray.py`) est prêt mais **non validé** : l'API Xray répond 403 avec la clé actuelle. Il faut une nouvelle clé API Xray, à mettre dans `.env.local` ou dans les variables `XRAY_CLIENT_ID` / `XRAY_CLIENT_SECRET` de Jenkins. Les résultats de RSV-38 ont donc été saisis via l'interface Xray.
 
 ## 5. Bugs trouvés
 
