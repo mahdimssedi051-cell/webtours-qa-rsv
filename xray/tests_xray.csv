@@ -1,0 +1,29 @@
+﻿Issue Id,Issue Type,Summary,Test Type,Test Repository Path,Priority,Labels,Action,Data,Expected Result
+1,Test,RSVA-FT-01 - Connexion avec jojo / bean,Manual,/WebTours/RSVA - Authentification/FT - Functional Testing,High,WebTours RSVA FT,Ouvrir /WebTours/index.htm,,Formulaire de login affiché
+1,,,,,,,Saisir les identifiants et cliquer Login,jojo / bean,"Message « Welcome, jojo » et menu Flights/Itinerary"
+2,Test,RSVA-FT-02 - Création d'un nouveau compte,Manual,/WebTours/RSVA - Authentification/FT - Functional Testing,High,WebTours RSVA FT,Cliquer « sign up now »,,Formulaire Customer Profile
+2,,,,,,,Remplir le profil et valider,"username unique, Passw0rd!",Message « Thank you ... for registering »
+3,Test,RSVA-ET-01 - Connexion avec un mot de passe incorrect,Manual,/WebTours/RSVA - Authentification/ET - Error Testing,High,WebTours RSVA ET,Saisir jojo et un mauvais mot de passe puis Login,jojo / pas-le-bon,"Message « password was incorrect », pas de session"
+4,Test,RSVA-ET-02 - Inscription avec confirmation différente,Manual,/WebTours/RSVA - Authentification/ET - Error Testing,Medium,WebTours RSVA ET,Saisir deux mots de passe différents puis valider,Passw0rd! / Autre1234,Inscription refusée
+5,Test,RSVA-BT-01 - Username de 14 caractères (limite haute),Manual,/WebTours/RSVA - Authentification/BT - Boundary Testing,Medium,WebTours RSVA BT,S'inscrire avec un username de 14 caractères,qa + 12 caractères,Compte créé
+6,Test,RSVA-BT-02 - Mot de passe d'un seul caractère,Manual,/WebTours/RSVA - Authentification/BT - Boundary Testing,Medium,WebTours RSVA BT BUG-01,S'inscrire avec le mot de passe « a »,a / a,Inscription refusée (longueur minimale)
+7,Test,RSVA-PT-01 - reservations.pl sans être connecté,Manual,/WebTours/RSVA - Authentification/PT - Permission Testing,Critical,WebTours RSVA PT BUG-02,Ouvrir /cgi-bin/reservations.pl?page=welcome sans session,,Redirection vers le login / accès refusé
+8,Test,RSVA-PT-02 - Page admin sans authentification,Manual,/WebTours/RSVA - Authentification/PT - Permission Testing,Critical,WebTours RSVA PT BUG-03,Ouvrir /cgi-bin/admin.pl sans session,,401/403 ou redirection vers le login
+9,Test,RSVF-FT-01 - Recherche d'un vol aller simple Denver -> Paris,Manual,/WebTours/RSVF - Flight/FT - Functional Testing,High,WebTours RSVF FT,"Menu Flights, choisir Denver / Paris, date de demain, 1 passager",,Formulaire rempli
+9,,,,,,,Cliquer Continue,,4 vols proposés (040 à 043)
+10,Test,RSVF-FT-02 - Réservation et paiement d'un vol,Manual,/WebTours/RSVF - Flight/FT - Functional Testing,High,WebTours RSVF FT,Choisir le 1er vol et réserver,,Page Payment Details
+10,,,,,,,Saisir carte 4111111111111111 exp 12/28 et acheter,,Facture « Invoice » affichée
+11,Test,RSVF-ET-01 - Recherche avec date de départ vide,Manual,/WebTours/RSVF - Flight/ET - Error Testing,High,WebTours RSVF ET BUG-04,Vider Departure Date puis Continue,departDate = vide,"Message d'erreur, formulaire utilisable"
+12,Test,RSVF-ET-02 - Ville de départ = ville d'arrivée,Manual,/WebTours/RSVF - Flight/ET - Error Testing,Medium,WebTours RSVF ET BUG-05,Choisir Denver / Denver puis Continue,,Recherche refusée avec message
+13,Test,RSVF-BT-01 - Un passager (borne basse valide),Manual,/WebTours/RSVF - Flight/BT - Boundary Testing,Medium,WebTours RSVF BT,Rechercher avec 1 passager,numPassengers = 1,4 vols proposés
+14,Test,RSVF-BT-02 - Zéro passager,Manual,/WebTours/RSVF - Flight/BT - Boundary Testing,High,WebTours RSVF BT BUG-06,Rechercher avec 0 passager,numPassengers = 0,Recherche refusée (minimum 1)
+15,Test,RSVF-PT-01 - Prix du vol modifié dans la requête,Manual,/WebTours/RSVF - Flight/PT - Permission Testing,Critical,WebTours RSVF PT BUG-07,Intercepter la réservation et remplacer le prix 350 par 1,outboundFlight = 040;1;date,Prix serveur conservé (350 $)
+16,Test,RSVF-PT-02 - Identifiant de vol inexistant,Manual,/WebTours/RSVF - Flight/PT - Permission Testing,Critical,WebTours RSVF PT BUG-08,Envoyer un achat avec le vol 999,outboundFlight = 999;1;01/01/2027,Achat refusé
+17,Test,RSVI-FT-01 - Vol visible dans l'itinéraire après achat,Manual,/WebTours/RSVI - Itinerary/FT - Functional Testing,High,WebTours RSVI FT,Acheter un vol puis ouvrir Itinerary,,Flight Transaction Summary avec 1 vol
+18,Test,RSVI-FT-02 - Annulation d'un vol sur deux,Manual,/WebTours/RSVI - Itinerary/FT - Functional Testing,High,WebTours RSVI FT,"Avec 2 vols, cocher le 1er et Cancel Reservation",,Il reste 1 vol
+19,Test,RSVI-ET-01 - Annulation avec un flightID invalide,Manual,/WebTours/RSVI - Itinerary/ET - Error Testing,High,WebTours RSVI ET,Envoyer une annulation avec flightID = ID-INVALIDE,,Réservation conservée
+20,Test,RSVI-ET-02 - Itinéraire d'un compte sans réservation,Manual,/WebTours/RSVI - Itinerary/ET - Error Testing,Medium,WebTours RSVI ET,Ouvrir Itinerary avec un compte neuf,,« No flights have been reserved »
+21,Test,RSVI-BT-01 - Réservation pour 8 passagers,Manual,/WebTours/RSVI - Itinerary/BT - Boundary Testing,Medium,WebTours RSVI BT,Acheter un vol pour 8 passagers puis ouvrir Itinerary,numPassengers = 8,Vol affiché avec 8 passagers
+22,Test,RSVI-BT-02 - Double annulation de tous les vols,Manual,/WebTours/RSVI - Itinerary/BT - Boundary Testing,Low,WebTours RSVI BT,Cliquer deux fois Cancel All Reservations,,"Itinéraire vide, pas d'erreur"
+23,Test,RSVI-PT-01 - Itinéraire d'un autre utilisateur (IDOR),Manual,/WebTours/RSVI - Itinerary/PT - Permission Testing,Critical,WebTours RSVI PT BUG-09,Forger le cookie MTUserInfo = username&admin&hash&78,,Accès refusé
+24,Test,RSVI-PT-02 - itinerary.pl sans session,Manual,/WebTours/RSVI - Itinerary/PT - Permission Testing,High,WebTours RSVI PT BUG-02,Ouvrir /cgi-bin/itinerary.pl sans session,,Redirection vers le login

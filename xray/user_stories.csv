@@ -1,0 +1,4 @@
+﻿Issue Type,Summary,Description,Labels
+Story,"US-1 En tant que client, je veux me connecter et créer un compte","Module RSVA : login, inscription, sécurité des accès.",RSVA
+Story,"US-2 En tant que client, je veux rechercher et acheter un vol","Module RSVF : recherche, réservation, paiement.",RSVF
+Story,"US-3 En tant que client, je veux consulter et annuler mes vols",Module RSVI : itinéraire.,RSVI

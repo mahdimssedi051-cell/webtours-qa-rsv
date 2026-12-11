@@ -1,0 +1,46 @@
+{
+  "stories": {
+    "US-1": "RSV-1",
+    "US-2": "RSV-2",
+    "US-3": "RSV-3"
+  },
+  "bugs": {
+    "BUG-01": "RSV-4",
+    "BUG-02": "RSV-5",
+    "BUG-03": "RSV-6",
+    "BUG-04": "RSV-7",
+    "BUG-05": "RSV-8",
+    "BUG-06": "RSV-9",
+    "BUG-07": "RSV-10",
+    "BUG-08": "RSV-11",
+    "BUG-09": "RSV-12"
+  },
+  "tests": {
+    "RSVA-FT-01": "RSV-13",
+    "RSVA-FT-02": "RSV-14",
+    "RSVA-ET-01": "RSV-15",
+    "RSVA-ET-02": "RSV-16",
+    "RSVA-BT-01": "RSV-17",
+    "RSVA-BT-02": "RSV-18",
+    "RSVA-PT-01": "RSV-19",
+    "RSVA-PT-02": "RSV-20",
+    "RSVF-FT-01": "RSV-21",
+    "RSVF-FT-02": "RSV-22",
+    "RSVF-ET-01": "RSV-23",
+    "RSVF-ET-02": "RSV-24",
+    "RSVF-BT-01": "RSV-25",
+    "RSVF-BT-02": "RSV-26",
+    "RSVF-PT-01": "RSV-27",
+    "RSVF-PT-02": "RSV-28",
+    "RSVI-FT-01": "RSV-29",
+    "RSVI-FT-02": "RSV-30",
+    "RSVI-ET-01": "RSV-31",
+    "RSVI-ET-02": "RSV-32",
+    "RSVI-BT-01": "RSV-33",
+    "RSVI-BT-02": "RSV-34",
+    "RSVI-PT-01": "RSV-35",
+    "RSVI-PT-02": "RSV-36"
+  },
+  "plan": "RSV-37",
+  "execution": "RSV-38"
+}
