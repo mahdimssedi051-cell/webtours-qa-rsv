@@ -33,25 +33,19 @@ $env:JENKINS_HOME="D:\web tours\jenkins\home"
 
 ## 3. Captures d'écran
 
-Générées automatiquement (`python scripts/capturer_ecrans.py`) :
+Toutes les captures sont dans `docs/captures/` (les PDF/PNG sont régénérables avec `scripts/capturer_ecrans.py` et `scripts/capturer_fenetre.ps1`).
 
 | Fichier | Contenu |
 |---|---|
-| `captures/01_webtours_accueil.png` | Application WebTours |
-| `captures/02_rapport_pytest.png` | Rapport pytest : 14 réussis / 10 échoués |
-| `captures/03_github_depot.png` | Dépôt GitHub |
-
-À prendre à la main (écrans protégés par une connexion, donc non capturables par script) et à enregistrer dans `docs/captures/` :
-
-| Fichier | Où |
-|---|---|
-| `04_jira_backlog_stories.png` | Jira > RSV > Backlog (stories, bugs, tests) |
-| `05_testing_board.png` | Boards/5 |
-| `06_xray_test_repository.png` | Xray > Test Repository (arborescence, 2 tests par dossier) |
-| `07_xray_test_plan_RSV-37.png` | Ticket RSV-37 |
-| `08_xray_execution_RSV-38.png` | Ticket RSV-38 (PASSED/FAILED) |
-| `09_xray_test_run_defaut.png` | Détail d'un test run FAILED avec son défaut lié |
-| `10_jenkins_job.png` | Jenkins > WebTours-RSV (build, Test Result Trend) |
+| `01_webtours_accueil.png` | Application WebTours |
+| `02_rapport_pytest.png` | Rapport pytest : 14 réussis / 10 échoués |
+| `03_github_depot.png` | Dépôt GitHub |
+| `04_jira_stories_bugs.png` | Jira : 3 stories (RSV-1 à 3) et 9 bugs (RSV-4 à 12) |
+| `05_testing_board.png` | Testing Board (bugs dans « À faire ») |
+| `06_xray_test_repository.png` | Xray, Test Repository : WebTours > RSVA / RSVF / RSVI > FT / ET / BT / PT, 2 tests par dossier |
+| `07_xray_test_plan_RSV-37.png` | Test Plan RSV-37 : 24 tests, 14 PASSED / 10 FAILED |
+| `08_xray_execution_RSV-38.png` | Test Execution RSV-38 : statuts par test et colonne #Défauts |
+| `10_jenkins_job_build1_bloque.png` | Jenkins, job WebTours-RSV : build #1 en attente (disque D: plein) |
 
 ## 4. État de l'intégration Jenkins
 
