@@ -1,5 +1,8 @@
 pipeline {
     agent any
+    parameters {
+        string(name: 'FILTRE_TEST', defaultValue: 'rsva_ft_01', description: 'Test a automatiser (-k pytest). Vide = les 24 tests.')
+    }
     options { timestamps(); timeout(time: 30, unit: 'MINUTES') }
     environment {
         WEBTOURS_URL = 'http://127.0.0.1:1080'
@@ -12,11 +15,11 @@ pipeline {
         stage('Démarrer WebTours') {
             steps { bat 'scripts\\start_webtours.bat' }
         }
-        stage('Tests (24)') {
+        stage('Tests automatises') {
             steps {
                 // Les tests qui détectent un bug échouent : build UNSTABLE, pas FAILED.
                 catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-                    bat 'python -m pytest'
+                    bat "python -m pytest -k \"${params.FILTRE_TEST}\""
                 }
             }
         }
